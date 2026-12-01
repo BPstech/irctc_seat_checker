@@ -872,10 +872,81 @@
                 font-size: 0.98rem;
             }
         }
+
+        .help-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--gray-200);
+            background: var(--gray-50);
+            color: var(--gray-600);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .help-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .help-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .help-modal-backdrop.open {
+            display: flex;
+        }
+        .help-modal {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+        .help-modal h3 {
+            font-size: 1.1rem;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+        .help-modal p {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--gray-600);
+            margin-bottom: 18px;
+        }
+        .help-modal-close {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .help-modal-close:hover {
+            background: var(--primary-hover);
+        }
     </style>
 </head>
 <body>
     <div class="container">
+        <button type="button" id="helpBtn" class="help-btn" title="Why isn't it working?" aria-label="Why isn't it working?">?</button>
         <div class="header">
             <h1>🚂 IRCTC Green Seat Finder</h1>
             <p>Smart Split-Journey Planner & Real-Time Vacancy Monitor</p>
@@ -1792,6 +1863,32 @@
                 }
             } catch(e) {}
         }
+
+        const helpBtn = document.getElementById('helpBtn');
+        const helpModal = document.getElementById('helpModal');
+        const helpCloseBtn = document.getElementById('helpCloseBtn');
+        if (helpBtn && helpModal && helpCloseBtn) {
+            helpBtn.addEventListener('click', () => helpModal.classList.add('open'));
+            helpCloseBtn.addEventListener('click', () => helpModal.classList.remove('open'));
+            helpModal.addEventListener('click', (e) => {
+                if (e.target === helpModal) helpModal.classList.remove('open');
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') helpModal.classList.remove('open');
+            });
+        }
     </script>
+
+    <div id="helpModal" class="help-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+        <div class="help-modal">
+            <h3 id="helpModalTitle">Why isn't the live search working?</h3>
+            <p>
+                The backend for this app is hosted locally on my personal PC (so it uses a residential Indian IP that IRCTC allows), which means it isn't always online 24/7.
+                <br><br>
+                If you'd like to try the live website, please connect with me and I'll turn the backend on for you!
+            </p>
+            <button type="button" id="helpCloseBtn" class="help-modal-close">Got it</button>
+        </div>
+    </div>
 </body>
 </html>
