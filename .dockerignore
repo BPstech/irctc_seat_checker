@@ -1,0 +1,11 @@
+.git
+.vercel
+__pycache__
+*.pyc
+venv
+.venv
+cloudflared.exe
+cloudflared.log
+*.bat
+*.sh
+host_tunnel.py

@@ -3,7 +3,7 @@ setlocal
 title IRCTC Green Seat Finder - Local PC Mode
 
 echo ==================================================================
-echo   🚂 IRCTC Green Seat Finder — Local PC Mode
+echo   ?? IRCTC Green Seat Finder ? Local PC Mode
 echo ==================================================================
 echo.
 
@@ -35,8 +35,8 @@ start "" cmd /c "timeout /t 2 /nobreak >nul && start http://localhost:5000"
 :: 4. Start local Flask server
 echo.
 echo ==================================================================
-echo   🚀 Starting local web server at http://localhost:5000...
-echo   🌐 Opening in your default browser...
+echo   ?? Starting local web server at http://localhost:5000...
+echo   ?? Opening in your default browser...
 echo   Press Ctrl+C or close this window to stop the server.
 echo ==================================================================
 echo.

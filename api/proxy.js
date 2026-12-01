@@ -80,20 +80,20 @@ async function resolveBackendUrl() {
         return cachedBackendUrl;
     }
 
-    // 3. Resolve active live PC tunnel from Cloud Coordinator (GitHub Gist)
-    const gistUrl = await fetchUrlFromGist();
-    if (gistUrl) {
-        cachedBackendUrl = gistUrl;
-        lastCacheTime = now;
-        return gistUrl;
-    }
-
-    // 4. Fallback to BACKEND_URL environment variable if set in Vercel
+    // 3. Use explicit BACKEND_URL environment variable if set in Vercel
     if (process.env.BACKEND_URL && process.env.BACKEND_URL.trim()) {
         const envUrl = process.env.BACKEND_URL.trim();
         cachedBackendUrl = envUrl;
         lastCacheTime = now;
         return envUrl;
+    }
+
+    // 4. Resolve active live PC tunnel from Cloud Coordinator (GitHub Gist)
+    const gistUrl = await fetchUrlFromGist();
+    if (gistUrl) {
+        cachedBackendUrl = gistUrl;
+        lastCacheTime = now;
+        return gistUrl;
     }
 
     // 5. Fallback to local PC backend
