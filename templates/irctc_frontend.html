@@ -3,29 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IRCTC Green Seat Finder & Split Journey Planner</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>IRCTC Seat &amp; Split-Journey Finder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --primary-light: #eef2ff;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --success-border: #86efac;
-            --warning: #d97706;
-            --warning-bg: #fef3c7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --accent: #1e3a8a;
+            --accent-light: #eff6ff;
+            --success: #047857;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --warning: #b45309;
+            --warning-bg: #fffbeb;
+            --warning-border: #fde68a;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
             --gray-50: #f8fafc;
             --gray-100: #f1f5f9;
             --gray-200: #e2e8f0;
             --gray-300: #cbd5e1;
+            --gray-500: #64748b;
             --gray-600: #475569;
             --gray-800: #1e293b;
-            --gold: #b45309;
+            --gray-900: #0f172a;
+            --gold: #92400e;
             --gold-bg: #fffbeb;
             --gold-border: #fde68a;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
 
         * {
@@ -36,67 +42,99 @@
         }
 
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #312e81 100%);
+            background: #f1f5f9;
             min-height: 100vh;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
-            padding: 30px 16px;
+            padding: 32px 16px;
             color: var(--gray-800);
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
             background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.4);
-            max-width: 860px;
+            border: 1px solid var(--gray-300);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+            max-width: 880px;
             width: 100%;
-            padding: 36px;
+            padding: 28px 32px;
             position: relative;
         }
 
         .header {
-            text-align: center;
-            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--gray-200);
+            text-align: left;
         }
 
-        .header h1 {
-            color: #1e1b4b;
-            font-size: 2.1rem;
-            font-weight: 800;
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            letter-spacing: -0.5px;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            color: var(--gray-900);
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
         }
 
         .header p {
-            color: var(--gray-600);
-            font-size: 0.98rem;
-            margin-top: 4px;
+            color: var(--gray-500);
+            font-size: 0.875rem;
+            margin-top: 3px;
         }
 
         .pill-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: var(--primary-light);
-            color: var(--primary);
-            font-size: 0.82rem;
-            padding: 6px 14px;
-            border-radius: 9999px;
-            margin-top: 10px;
+            background: var(--gray-50);
+            color: var(--gray-600);
+            border: 1px solid var(--gray-200);
+            font-size: 0.75rem;
+            padding: 5px 10px;
+            border-radius: 6px;
             font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pill-badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
         }
 
         /* Live Monitor Header Bar */
         .live-bar {
-            background: #f8fafc;
-            border: 1.5px solid var(--gray-200);
-            border-radius: 14px;
-            padding: 12px 18px;
-            margin-bottom: 24px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -108,27 +146,32 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        #liveCountdown {
+            font-family: var(--mono);
+            font-variant-numeric: tabular-nums;
         }
 
         .dot {
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: #94a3b8;
         }
 
         .dot.active {
             background: var(--success);
-            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.25);
-            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.2);
+            animation: pulse 1.8s infinite;
         }
 
         @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.8; }
-            50% { transform: scale(1.15); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.8; }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
         }
 
         .live-controls {
@@ -142,17 +185,19 @@
             align-items: center;
             gap: 8px;
             cursor: pointer;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             font-weight: 600;
+            color: var(--gray-600);
+            user-select: none;
         }
 
         .toggle-switch {
             position: relative;
-            width: 44px;
-            height: 24px;
-            background: #cbd5e1;
+            width: 38px;
+            height: 20px;
+            background: var(--gray-300);
             border-radius: 9999px;
-            transition: background 0.2s ease;
+            transition: background 0.15s ease;
         }
 
         .toggle-switch.active {
@@ -163,16 +208,16 @@
             position: absolute;
             top: 2px;
             left: 2px;
-            width: 20px;
-            height: 20px;
+            width: 16px;
+            height: 16px;
             background: white;
             border-radius: 50%;
-            transition: transform 0.2s ease;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
         }
 
         .toggle-switch.active .toggle-knob {
-            transform: translateX(20px);
+            transform: translateX(18px);
         }
 
         .form-grid {
@@ -188,105 +233,122 @@
         label {
             display: block;
             margin-bottom: 6px;
-            font-size: 0.88rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            color: #334155;
+            color: var(--gray-600);
+            letter-spacing: 0.01em;
         }
 
         input, select {
             width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid var(--gray-200);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            color: var(--gray-800);
-            background-color: #fff;
-            transition: all 0.2s ease;
+            padding: 10px 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 0.92rem;
+            color: var(--gray-900);
+            background-color: #ffffff;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input:hover, select:hover {
+            border-color: #94a3b8;
         }
 
         input:focus, select:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+        }
+
+        select:disabled {
+            background-color: var(--gray-50);
+            color: var(--gray-500);
+            cursor: not-allowed;
         }
 
         .train-badge {
             display: none;
-            margin-top: 6px;
-            font-size: 0.85rem;
+            margin-top: 8px;
+            font-size: 0.82rem;
             font-weight: 600;
             color: var(--success);
             background: var(--success-bg);
-            padding: 6px 12px;
-            border-radius: 8px;
+            padding: 7px 12px;
+            border-radius: 6px;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             border: 1px solid var(--success-border);
         }
 
         .date-chips {
             display: flex;
-            gap: 8px;
-            margin-top: 6px;
+            gap: 6px;
+            margin-top: 8px;
         }
 
         .chip {
-            background: var(--gray-100);
+            background: var(--gray-50);
             border: 1px solid var(--gray-200);
+            color: var(--gray-600);
             padding: 4px 10px;
             border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.15s ease;
         }
 
-        .chip:hover, .chip.active {
-            background: var(--primary-light);
-            color: var(--primary);
-            border-color: #c7d2fe;
+        .chip:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .chip.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
         }
 
         .btn {
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.05rem;
-            font-weight: 700;
+            padding: 12px 16px;
+            background: var(--primary);
+            color: #ffffff;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            margin-top: 8px;
+            margin-top: 18px;
         }
 
         .btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.45);
+            background: var(--primary-hover);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
         }
 
         .btn:disabled {
-            opacity: 0.65;
+            opacity: 0.6;
             cursor: not-allowed;
-            transform: none;
+            box-shadow: none;
         }
 
         /* Alerts and Toasts */
         .alert-toast {
             display: none;
-            margin-top: 18px;
-            padding: 14px 18px;
-            border-radius: 12px;
-            font-size: 0.92rem;
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.875rem;
             font-weight: 600;
             align-items: center;
             justify-content: space-between;
-            animation: slideDown 0.3s ease;
+            animation: slideDown 0.2s ease;
         }
 
         .alert-toast.visible,
@@ -295,40 +357,42 @@
         }
 
         @keyframes slideDown {
-            from { transform: translateY(-8px); opacity: 0; }
+            from { transform: translateY(-6px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
 
         .alert-toast.danger {
             background: var(--danger-bg);
-            color: #991b1b;
-            border: 1.5px solid #fca5a5;
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
         }
 
         .alert-toast.success {
             background: var(--success-bg);
-            color: #166534;
-            border: 1.5px solid var(--success-border);
+            color: var(--success);
+            border: 1px solid var(--success-border);
         }
 
         .alert-toast.warning {
             background: var(--warning-bg);
-            color: #92400e;
-            border: 1.5px solid #fde68a;
+            color: var(--warning);
+            border: 1px solid var(--warning-border);
         }
 
         .loading {
             display: none;
             text-align: center;
-            padding: 26px;
+            padding: 28px 16px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 20px;
         }
 
         .spinner {
-            border: 3.5px solid var(--primary-light);
-            border-top: 3.5px solid var(--primary);
+            border: 3px solid var(--gray-200);
+            border-top: 3px solid var(--primary);
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 32px;
+            height: 32px;
             animation: spin 0.8s linear infinite;
             margin: 0 auto 12px;
         }
@@ -342,32 +406,37 @@
         .results-container {
             display: none;
             margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid var(--gray-200);
         }
 
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
+            gap: 12px;
             margin-bottom: 20px;
         }
 
         .stat-card {
             background: var(--gray-50);
             border: 1px solid var(--gray-200);
-            padding: 12px 10px;
-            border-radius: 12px;
-            text-align: center;
+            padding: 12px 14px;
+            border-radius: 8px;
+            text-align: left;
         }
 
         .stat-card.featured {
             background: var(--success-bg);
             border-color: var(--success-border);
+            border-left: 3px solid var(--success);
         }
 
         .stat-value {
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: #1e293b;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
         }
 
         .stat-card.featured .stat-value {
@@ -377,42 +446,46 @@
         .stat-label {
             font-size: 0.74rem;
             font-weight: 600;
-            color: var(--gray-600);
-            margin-top: 2px;
+            color: var(--gray-500);
+            margin-top: 4px;
         }
 
         .tabs {
             display: flex;
-            gap: 8px;
+            gap: 4px;
             margin-bottom: 16px;
-            border-bottom: 2px solid var(--gray-100);
-            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray-200);
             overflow-x: auto;
         }
 
         .tab-btn {
             background: none;
             border: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--gray-600);
+            border-bottom: 2px solid transparent;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-500);
             cursor: pointer;
             white-space: nowrap;
-            transition: all 0.15s ease;
+            transition: color 0.15s ease, border-color 0.15s ease;
+            margin-bottom: -1px;
+        }
+
+        .tab-btn:hover {
+            color: var(--gray-800);
         }
 
         .tab-btn.active {
-            background: var(--primary-light);
-            color: var(--primary);
+            color: var(--gray-900);
+            border-bottom-color: var(--primary);
         }
 
         /* Itinerary Cards for Split Options */
         .split-list {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
             max-height: 540px;
             overflow-y: auto;
             padding-right: 4px;
@@ -420,21 +493,22 @@
 
         .split-card {
             background: #ffffff;
-            border: 2px solid var(--gray-200);
-            border-radius: 16px;
-            padding: 18px 20px;
-            transition: all 0.2s ease;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            padding: 16px 18px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
             position: relative;
         }
 
         .split-card:hover {
-            border-color: #a5b4fc;
-            box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+            border-color: var(--gray-300);
+            box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
         }
 
         .split-card.same-coach {
-            border-color: #86efac;
-            background: #f0fdf4;
+            border-color: var(--success-border);
+            border-left: 4px solid var(--success);
+            background: #fcfefd;
         }
 
         .split-header {
@@ -445,7 +519,7 @@
             gap: 8px;
             margin-bottom: 14px;
             padding-bottom: 10px;
-            border-bottom: 1px dashed var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
         }
 
         .split-title {
@@ -453,46 +527,50 @@
             align-items: center;
             gap: 8px;
             font-weight: 700;
-            font-size: 1.05rem;
-            color: #1e293b;
+            font-size: 0.98rem;
+            color: var(--gray-900);
         }
 
         .badge {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.74rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
             font-weight: 700;
+            letter-spacing: 0.03em;
             text-transform: uppercase;
         }
 
         .badge-same-coach {
-            background: #bbf7d0;
-            color: #15803d;
-            border: 1px solid #86efac;
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
         }
 
         .badge-transfer {
-            background: #fed7aa;
-            color: #c2410c;
+            background: var(--warning-bg);
+            color: var(--warning);
+            border: 1px solid var(--warning-border);
         }
 
         .badge-100 {
-            background: #dcfce7;
-            color: #15803d;
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
         }
 
         .badge-partial {
-            background: #fef08a;
-            color: #854d0e;
+            background: var(--warning-bg);
+            color: var(--warning);
+            border: 1px solid var(--warning-border);
         }
 
         /* Timeline Journey Legs */
         .timeline {
             position: relative;
-            padding-left: 24px;
+            padding-left: 22px;
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -501,11 +579,11 @@
         .timeline::before {
             content: '';
             position: absolute;
-            left: 7px;
-            top: 10px;
-            bottom: 10px;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
             width: 2px;
-            background: #cbd5e1;
+            background: var(--gray-200);
         }
 
         .timeline-step {
@@ -514,25 +592,25 @@
 
         .timeline-node {
             position: absolute;
-            left: -24px;
+            left: -22px;
             top: 4px;
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: var(--primary);
-            border: 3px solid white;
-            box-shadow: 0 0 0 2px var(--primary);
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 1.5px var(--primary);
         }
 
         .timeline-step.switch .timeline-node {
-            background: #f59e0b;
-            box-shadow: 0 0 0 2px #f59e0b;
+            background: var(--warning);
+            box-shadow: 0 0 0 1.5px var(--warning);
         }
 
         .step-header {
-            font-size: 0.94rem;
-            font-weight: 700;
-            color: #1e293b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-900);
             display: flex;
             align-items: center;
             gap: 8px;
@@ -547,34 +625,37 @@
         }
 
         .pax-seat-chip {
-            background: #f8fafc;
-            border: 1px solid var(--gray-300);
-            border-radius: 8px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
             padding: 4px 10px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             display: flex;
             align-items: center;
             gap: 6px;
-            font-weight: 600;
+            font-weight: 500;
+            color: var(--gray-800);
         }
 
         .pax-seat-chip .coach {
-            background: #1e1b4b;
-            color: white;
+            font-family: var(--mono);
+            background: var(--primary);
+            color: #ffffff;
             padding: 2px 6px;
             border-radius: 4px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
+            font-weight: 600;
         }
 
         .switch-banner {
             background: var(--gold-bg);
             border: 1px solid var(--gold-border);
             color: var(--gold);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin: 6px 0;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin: 4px 0;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -583,28 +664,29 @@
         /* Single seats list */
         .seat-card {
             background: #ffffff;
-            border: 1.5px solid var(--gray-200);
-            border-radius: 12px;
-            padding: 14px 16px;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 12px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .seat-card.direct {
-            border-left: 5px solid var(--success);
-            background: #f0fdf4;
+            border-left: 4px solid var(--success);
+            background: #fcfefd;
         }
 
         .coach-badge {
-            background: #1e1b4b;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1.05rem;
-            min-width: 54px;
+            font-family: var(--mono);
+            background: var(--primary);
+            color: #ffffff;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            min-width: 52px;
             text-align: center;
         }
 
@@ -612,113 +694,114 @@
         .coach-filter-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 16px;
-            padding: 12px 14px;
-            background: #f8fafc;
-            border: 1.5px solid var(--gray-200);
-            border-radius: 12px;
+            gap: 6px;
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
             align-items: center;
         }
 
         .coach-filter-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #475569;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray-600);
             margin-right: 4px;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
         }
 
         .coach-chip {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
             font-weight: 600;
             border: 1px solid var(--gray-300);
-            background: white;
-            color: #334155;
+            background: #ffffff;
+            color: var(--gray-600);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
             user-select: none;
         }
 
         .coach-chip:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: #eff6ff;
-            transform: translateY(-1px);
+            border-color: var(--gray-500);
+            color: var(--gray-900);
+            background: var(--gray-50);
         }
 
         .coach-chip.active {
             background: var(--primary);
-            color: white;
+            color: #ffffff;
             border-color: var(--primary);
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
         }
 
         /* Coach Section Header */
         .coach-section {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .coach-section-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 14px;
-            margin-bottom: 10px;
-            background: #f1f5f9;
-            border-left: 4px solid var(--primary);
-            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: var(--gray-100);
+            border-left: 3px solid var(--primary);
+            border-radius: 6px;
         }
 
         .coach-section-title {
             font-weight: 700;
-            color: #1e293b;
-            font-size: 0.96rem;
+            color: var(--gray-900);
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
         }
 
         .coach-section-count {
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 600;
-            background: #e2e8f0;
-            color: #334155;
-            padding: 3px 10px;
-            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid var(--gray-200);
+            color: var(--gray-600);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-variant-numeric: tabular-nums;
         }
 
         /* Mobile Browser Responsiveness */
         @media (max-width: 768px) {
             body {
                 padding: 14px 10px;
-                align-items: flex-start;
             }
 
             .container {
-                padding: 22px 16px;
-                border-radius: 20px;
-                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+                padding: 20px 16px;
+                border-radius: 10px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
             }
 
             .header h1 {
-                font-size: 1.65rem;
-                gap: 8px;
-                flex-wrap: wrap;
+                font-size: 1.2rem;
             }
 
             .header p {
-                font-size: 0.88rem;
+                font-size: 0.84rem;
             }
 
             .live-bar {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 12px;
-                padding: 12px 14px;
+                gap: 10px;
+                padding: 10px 12px;
             }
 
             .live-controls {
@@ -738,7 +821,7 @@
             /* Prevent auto-zoom on iOS mobile browsers */
             input, select {
                 font-size: 16px !important;
-                padding: 11px 12px;
+                padding: 10px 12px;
             }
 
             .stats-grid {
@@ -747,11 +830,11 @@
             }
 
             .stat-card {
-                padding: 10px 6px;
+                padding: 10px;
             }
 
             .stat-value {
-                font-size: 1.25rem;
+                font-size: 1.2rem;
             }
 
             .stat-label {
@@ -759,8 +842,7 @@
             }
 
             .tabs {
-                gap: 6px;
-                padding-bottom: 8px;
+                gap: 4px;
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
@@ -771,32 +853,31 @@
             }
 
             .tab-btn {
-                padding: 8px 12px;
+                padding: 8px 10px;
                 font-size: 0.8rem;
                 flex-shrink: 0;
             }
 
             .coach-filter-bar {
-                padding: 10px;
+                padding: 8px 10px;
                 gap: 6px;
             }
 
             .coach-chip {
-                padding: 5px 10px;
-                font-size: 0.78rem;
+                padding: 4px 8px;
+                font-size: 0.76rem;
             }
 
             .coach-section-header {
-                padding: 8px 12px;
+                padding: 8px 10px;
             }
 
             .coach-section-title {
-                font-size: 0.9rem;
+                font-size: 0.86rem;
             }
 
             .split-card {
                 padding: 14px 12px;
-                border-radius: 14px;
             }
 
             .split-header {
@@ -806,19 +887,19 @@
             }
 
             .timeline {
-                padding-left: 20px;
+                padding-left: 18px;
                 gap: 12px;
             }
 
             .timeline-node {
-                left: -20px;
-                width: 14px;
-                height: 14px;
-                top: 3px;
+                left: -18px;
+                width: 12px;
+                height: 12px;
+                top: 4px;
             }
 
             .step-header {
-                font-size: 0.88rem;
+                font-size: 0.85rem;
             }
 
             .pax-seat-chip {
@@ -827,14 +908,13 @@
             }
 
             .seat-card {
-                padding: 12px 14px;
-                border-radius: 10px;
+                padding: 10px 12px;
             }
 
             .coach-badge {
-                font-size: 0.95rem;
-                padding: 6px 10px;
-                min-width: 48px;
+                font-size: 0.88rem;
+                padding: 6px 8px;
+                min-width: 46px;
             }
         }
 
@@ -845,16 +925,10 @@
 
             .container {
                 padding: 16px 12px;
-                border-radius: 16px;
             }
 
             .header h1 {
-                font-size: 1.4rem;
-            }
-
-            .pill-badge {
-                font-size: 0.74rem;
-                padding: 4px 10px;
+                font-size: 1.12rem;
             }
 
             .date-chips {
@@ -862,14 +936,9 @@
                 gap: 6px;
             }
 
-            .chip {
-                font-size: 0.75rem;
-                padding: 4px 8px;
-            }
-
             .btn {
-                padding: 12px;
-                font-size: 0.98rem;
+                padding: 11px;
+                font-size: 0.92rem;
             }
         }
 
@@ -879,22 +948,22 @@
             background: none;
             border: none;
             padding: 0;
-            color: var(--primary);
-            font-size: 0.82rem;
+            color: var(--accent);
+            font-size: 0.8rem;
             font-weight: 600;
             text-decoration: underline;
             cursor: pointer;
             width: fit-content;
         }
         .not-working-link:hover {
-            color: var(--primary-hover);
+            color: var(--primary);
         }
         .help-modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(3px);
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(2px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -905,19 +974,20 @@
         }
         .help-modal {
             background: #ffffff;
-            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
             max-width: 440px;
             width: 100%;
             padding: 24px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
         }
         .help-modal h3 {
-            font-size: 1.1rem;
-            color: var(--gray-800);
+            font-size: 1.05rem;
+            color: var(--gray-900);
             margin-bottom: 10px;
         }
         .help-modal p {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             line-height: 1.55;
             color: var(--gray-600);
             margin-bottom: 18px;
@@ -926,7 +996,7 @@
             width: 100%;
             padding: 10px;
             border: none;
-            border-radius: 10px;
+            border-radius: 8px;
             background: var(--primary);
             color: #ffffff;
             font-weight: 600;
@@ -940,10 +1010,26 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🚂 IRCTC Green Seat Finder</h1>
-            <p>Smart Split-Journey Planner & Real-Time Vacancy Monitor</p>
+            <div class="header-brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="3" width="16" height="16" rx="2"/>
+                        <path d="M4 11h16"/>
+                        <path d="M12 3v8"/>
+                        <path d="m8 19-2 3"/>
+                        <path d="m18 22-2-3"/>
+                        <path d="M8 15h0"/>
+                        <path d="M16 15h0"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>IRCTC Seat &amp; Split-Journey Finder</h1>
+                    <p>Real-time chart vacancy analysis &amp; multi-leg itinerary planner</p>
+                </div>
+            </div>
             <div class="pill-badge">
-                ⚡ Direct CRIS Live Seat Charts Integration
+                <span class="pill-badge-dot"></span>
+                <span>CRIS Live Chart API</span>
             </div>
         </div>
 
@@ -955,7 +1041,7 @@
                 <span id="liveCountdown" style="font-size: 0.78rem; color: #64748b; font-weight: 500;"></span>
             </div>
             <div class="live-controls">
-                <select id="liveInterval" style="width: auto; padding: 6px 10px; font-size: 0.82rem;">
+                <select id="liveInterval" style="width: auto; padding: 6px 10px; font-size: 0.8rem;">
                     <option value="15">Check every 15s</option>
                     <option value="30" selected>Check every 30s</option>
                     <option value="60">Check every 60s</option>
@@ -981,7 +1067,13 @@
                     <label for="trainNo">Train Number</label>
                     <input type="text" id="trainNo" placeholder="e.g. 12301, 12345, 12951" maxlength="5" required autocomplete="off">
                     <div class="train-badge" id="trainBadge">
-                        <span>🚆</span> <span id="trainNameText">Loading train details...</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="3" width="16" height="16" rx="2"/>
+                            <path d="M4 11h16"/>
+                            <path d="m8 19-2 3"/>
+                            <path d="m18 22-2-3"/>
+                        </svg>
+                        <span id="trainNameText">Loading train details...</span>
                     </div>
                     <button type="button" id="helpBtn" class="not-working-link">Not working?</button>
                 </div>
@@ -1037,14 +1129,18 @@
             </div>
 
             <button type="submit" class="btn" id="searchBtn">
-                🔍 Find Green Seats & Split Options
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+                <span>Search Vacant Berths &amp; Split Options</span>
             </button>
         </form>
 
         <div class="loading" id="loading">
             <div class="spinner"></div>
-            <p style="font-weight: 700; color: #1e1b4b;">Calculating Optimal Seat Combinations...</p>
-            <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Analyzing same-coach transfers and destination coverage</p>
+            <p style="font-weight: 600; color: #0f172a; font-size: 0.95rem;">Calculating Optimal Seat Combinations...</p>
+            <p style="font-size: 0.82rem; color: #64748b; margin-top: 4px;">Analyzing same-coach transfers and destination coverage</p>
         </div>
 
         <div class="alert-toast" id="statusBox" style="display: none; margin-top: 20px;"></div>
@@ -1070,9 +1166,9 @@
             </div>
 
             <div class="tabs" id="tabs">
-                <button class="tab-btn active" data-tab="split">✨ Smart Split Itineraries (<span id="countSplitTab">0</span>)</button>
-                <button class="tab-btn" data-tab="allSeats">🟢 All Vacant Berths (<span id="countAllSeatsTab">0</span>)</button>
-                <button class="tab-btn" data-tab="directSeats">🎯 Direct Seats Only (<span id="countDirectTab">0</span>)</button>
+                <button class="tab-btn active" data-tab="split">Split Itineraries (<span id="countSplitTab">0</span>)</button>
+                <button class="tab-btn" data-tab="allSeats">All Vacant Berths (<span id="countAllSeatsTab">0</span>)</button>
+                <button class="tab-btn" data-tab="directSeats">Direct Seats Only (<span id="countDirectTab">0</span>)</button>
             </div>
 
             <!-- Tab Content: Split Itineraries -->
@@ -1549,28 +1645,27 @@
 
                 let headerBadges = '';
                 if (opt.boarding_reached && opt.dest_reached) {
-                    headerBadges += `<span class="badge badge-100">🟢 100% FULL JOURNEY</span>`;
+                    headerBadges += `<span class="badge badge-100">100% Full Journey</span>`;
                 } else if (!opt.boarding_reached && opt.dest_reached) {
-                    headerBadges += `<span class="badge badge-partial">🟡 LONGEST TRAVEL: ${opt.coverage_pct}% (Seat from ${opt.start_station} &rarr; Reaches Dest)</span>`;
+                    headerBadges += `<span class="badge badge-partial">Longest Travel: ${opt.coverage_pct}% (Seat from ${opt.start_station} &rarr; Reaches Dest)</span>`;
                 } else if (opt.boarding_reached && !opt.dest_reached) {
-                    headerBadges += `<span class="badge badge-partial">🟡 LONGEST TRAVEL: ${opt.coverage_pct}% (From Boarding &rarr; ${opt.end_station})</span>`;
+                    headerBadges += `<span class="badge badge-partial">Longest Travel: ${opt.coverage_pct}% (From Boarding &rarr; ${opt.end_station})</span>`;
                 } else {
-                    headerBadges += `<span class="badge badge-partial">🟡 LONGEST TRAVEL: ${opt.coverage_pct}% (${opt.start_station} &rarr; ${opt.end_station})</span>`;
+                    headerBadges += `<span class="badge badge-partial">Longest Travel: ${opt.coverage_pct}% (${opt.start_station} &rarr; ${opt.end_station})</span>`;
                 }
 
                 if (opt.same_coach_overall) {
-                    headerBadges += `<span class="badge badge-same-coach">🏆 SAME COACH (${opt.coach_summary})</span>`;
+                    headerBadges += `<span class="badge badge-same-coach">Same Coach (${opt.coach_summary})</span>`;
                 } else {
-                    headerBadges += `<span class="badge badge-transfer">🔄 COACH TRANSFER (${opt.coach_summary})</span>`;
+                    headerBadges += `<span class="badge badge-transfer">Coach Transfer (${opt.coach_summary})</span>`;
                 }
 
                 // Top banner for non-boarding start (closest after passing boarding)
                 let startBanner = '';
                 if (opt.start_offset_stops > 0) {
                     startBanner = `
-                        <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.86rem; color: #1e40af; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-                            <span>🚶</span>
-                            <span>Board at your station, wait/unreserved for <strong>${opt.start_offset_stops} stop(s)</strong> &rarr; Take confirmed seat(s) at <strong>${opt.start_station_name} (${opt.start_station})</strong> for the next <strong>${opt.hops_covered} stops (${opt.coverage_pct}% of trip)</strong>!</span>
+                        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #1e40af; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                            <span>Board at your station, wait/unreserved for <strong>${opt.start_offset_stops} stop(s)</strong> &rarr; Take confirmed seat(s) at <strong>${opt.start_station_name} (${opt.start_station})</strong> for the next <strong>${opt.hops_covered} stops (${opt.coverage_pct}% of trip)</strong>.</span>
                         </div>
                     `;
                 }
@@ -1579,9 +1674,8 @@
                 let endBanner = '';
                 if (opt.end_offset_stops > 0) {
                     endBanner = `
-                        <div style="background: #fefce8; border: 1.5px solid #fef08a; border-radius: 10px; padding: 10px 14px; margin-top: 14px; font-size: 0.86rem; color: #854d0e; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-                            <span>📍</span>
-                            <span>Seat stretch ends at <strong>${opt.end_station_name} (${opt.end_station})</strong> &bull; Only <strong>${opt.end_offset_stops} stop(s) remaining</strong> to your final destination!</span>
+                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 9px 12px; margin-top: 12px; font-size: 0.84rem; color: #92400e; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                            <span>Seat stretch ends at <strong>${opt.end_station_name} (${opt.end_station})</strong> &bull; <strong>${opt.end_offset_stops} stop(s) remaining</strong> to your final destination.</span>
                         </div>
                     `;
                 }
@@ -1594,7 +1688,7 @@
                             <span>Passenger ${pIdx + 1}:</span>
                             <span class="coach">${s.coach}</span>
                             <span>Berth ${s.berth} (${s.berth_type})</span>
-                            <span style="color: #64748b; font-size: 0.75rem;">[${s.class_type}]</span>
+                            <span style="color: #64748b; font-size: 0.74rem;">[${s.class_type}]</span>
                         </div>
                     `).join('');
 
@@ -1603,7 +1697,7 @@
                             <div class="timeline-node"></div>
                             <div class="step-header">
                                 <span>Leg ${leg.leg_num}: ${leg.from_name} (${leg.from_code}) &rarr; ${leg.to_name} (${leg.to_code})</span>
-                                ${isSwitch ? (opt.same_coach_overall ? '<span class="switch-banner">🎯 Seat change inside same coach (No coach transfer!)</span>' : '<span class="switch-banner" style="background:#fed7aa; color:#9a3412;">🚶 Change to Coach ' + leg.coach + '</span>') : ''}
+                                ${isSwitch ? (opt.same_coach_overall ? '<span class="switch-banner">Seat change inside same coach (No coach transfer)</span>' : '<span class="switch-banner" style="background:#fff7ed; border-color:#fed7aa; color:#9a3412;">Change to Coach ' + leg.coach + '</span>') : ''}
                             </div>
                             <div class="step-pax-seats">${paxSeatsHtml}</div>
                         </div>
@@ -1689,7 +1783,7 @@
 
             const filterLabel = document.createElement('span');
             filterLabel.className = 'coach-filter-label';
-            filterLabel.innerHTML = `🔍 Filter Coach:`;
+            filterLabel.textContent = 'Filter Coach:';
             filterBar.appendChild(filterLabel);
 
             // 'All Coaches' chip
@@ -1732,7 +1826,7 @@
                     `<span class="badge" style="margin-left: 8px; background: #e2e8f0; color: #334155;">${coachSeats[0].class_name || coachSeats[0].class_type}</span>` : '';
                 header.innerHTML = `
                     <div class="coach-section-title">
-                        🚆 Coach <strong style="margin-left: 5px; font-size: 1.05rem;">${coach}</strong>
+                        Coach <strong style="margin-left: 5px; font-size: 0.98rem; font-family: var(--mono);">${coach}</strong>
                         ${classNameBadge}
                     </div>
                     <div class="coach-section-count">
@@ -1749,14 +1843,14 @@
                         <div style="display: flex; align-items: center; gap: 14px;">
                             <div class="coach-badge">${seat.coach}</div>
                             <div>
-                                <h4 style="font-size: 1.02rem; color: #1e293b;">Berth ${seat.berth} &bull; ${seat.berth_type}</h4>
-                                <div style="display: flex; gap: 8px; margin-top: 4px; font-size: 0.82rem;">
-                                    <span class="badge" style="background: #e2e8f0; color: #334155;">${seat.class_name || seat.class_type}</span>
+                                <h4 style="font-size: 0.96rem; color: #0f172a; font-weight: 600;">Berth ${seat.berth} &bull; ${seat.berth_type}</h4>
+                                <div style="display: flex; gap: 6px; margin-top: 4px; font-size: 0.8rem;">
+                                    <span class="badge" style="background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;">${seat.class_name || seat.class_type}</span>
                                     <span class="badge ${seat.is_direct ? 'badge-100' : 'badge-partial'}">
-                                        ${seat.is_direct ? '🟢 DIRECT FULL JOURNEY' : '🟡 ' + seat.coverage_label}
+                                        ${seat.is_direct ? 'Direct Full Journey' : seat.coverage_label}
                                     </span>
                                 </div>
-                                <div style="font-size: 0.84rem; font-weight: 600; color: #334155; margin-top: 4px;">
+                                <div style="font-size: 0.82rem; font-weight: 500; color: #475569; margin-top: 5px;">
                                     Vacant: ${seat.vacant_from_name} (${seat.vacant_from}) &rarr; ${seat.vacant_to_name} (${seat.vacant_to})
                                 </div>
                             </div>
@@ -1871,10 +1965,10 @@
                     const delta = data.delta || {};
                     if (delta.allottedCount > 0) {
                         playChime(true);
-                        showToast(`⚠️ TTE Allotment Alert: ${delta.allottedCount} seat(s) just allotted/booked! (${delta.allottedSeats.map(s => s.label).slice(0, 2).join(', ')})`, 'danger');
+                        showToast(`TTE Allotment Alert: ${delta.allottedCount} seat(s) just allotted/booked (${delta.allottedSeats.map(s => s.label).slice(0, 2).join(', ')})`, 'danger');
                     } else if (delta.newCount > 0) {
                         playChime(false);
-                        showToast(`🎉 New Vacancy Alert: ${delta.newCount} new seat(s) just opened up!`, 'success');
+                        showToast(`New Vacancy Alert: ${delta.newCount} new seat(s) just opened up.`, 'success');
                     }
 
                     // Seamlessly update results
