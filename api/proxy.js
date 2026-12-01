@@ -80,20 +80,20 @@ async function resolveBackendUrl() {
         return cachedBackendUrl;
     }
 
-    // 3. Use explicit BACKEND_URL environment variable if set in Vercel
+    // 3. Prefer active live PC tunnel from Cloud Coordinator (GitHub Gist) when online
+    const gistUrl = await fetchUrlFromGist();
+    if (gistUrl && await checkBackendAlive(gistUrl, 1500)) {
+        cachedBackendUrl = gistUrl;
+        lastCacheTime = now;
+        return gistUrl;
+    }
+
+    // 4. Fallback to BACKEND_URL environment variable (e.g. Render) if set in Vercel
     if (process.env.BACKEND_URL && process.env.BACKEND_URL.trim()) {
         const envUrl = process.env.BACKEND_URL.trim();
         cachedBackendUrl = envUrl;
         lastCacheTime = now;
         return envUrl;
-    }
-
-    // 4. Resolve active live PC tunnel from Cloud Coordinator (GitHub Gist)
-    const gistUrl = await fetchUrlFromGist();
-    if (gistUrl) {
-        cachedBackendUrl = gistUrl;
-        lastCacheTime = now;
-        return gistUrl;
     }
 
     // 5. Fallback to local PC backend
@@ -167,23 +167,26 @@ module.exports = async function handler(req, res) {
 
         const backendResponse = await fetch(targetUrl, fetchOptions);
         const contentType = backendResponse.headers.get('content-type') || '';
+        const text = await backendResponse.text();
 
         res.status(backendResponse.status);
 
         if (contentType.includes('application/json')) {
-            const data = await backendResponse.json();
-            return res.json(data);
-        } else {
-            const text = await backendResponse.text();
-            // Guard against Cloudflare or backend returning HTML error page
-            if (text.includes('<!DOCTYPE') || text.includes('<html') || text.includes('<HTML')) {
-                return res.status(backendResponse.status >= 400 ? backendResponse.status : 502).json({
-                    success: false,
-                    message: `Backend returned an HTML error (HTTP ${backendResponse.status}). Please check your PC backend console.`
-                });
+            try {
+                return res.json(JSON.parse(text));
+            } catch {
+                // Fall through to HTML/non-JSON guard below
             }
-            return res.send(text);
         }
+
+        // Guard against Cloudflare or backend returning HTML error page
+        if (text.includes('<!DOCTYPE') || text.includes('<html') || text.includes('<HTML')) {
+            return res.status(backendResponse.status >= 400 ? backendResponse.status : 502).json({
+                success: false,
+                message: `Backend returned an HTML error (HTTP ${backendResponse.status}). Please check your backend console.`
+            });
+        }
+        return res.send(text);
     } catch (err) {
         return res.status(502).json({
             success: false,
