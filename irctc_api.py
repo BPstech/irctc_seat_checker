@@ -128,6 +128,38 @@ class IRCTCService:
             opts.add_experimental_option('excludeSwitches', ['enable-logging'])
             opts.add_argument('user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')
 
+            proxy_url = os.environ.get('PROXY_URL', '').strip()
+            if proxy_url:
+                from urllib.parse import urlparse
+                parsed = urlparse(proxy_url if '://' in proxy_url else f'http://{proxy_url}')
+                proxy_host = f"{parsed.scheme}://{parsed.hostname}:{parsed.port}" if parsed.port else f"{parsed.scheme}://{parsed.hostname}"
+                opts.add_argument(f'--proxy-server={proxy_host}')
+                if parsed.username and parsed.password:
+                    if parsed.scheme.startswith('socks'):
+                        logger.warning("Chrome does not support authenticated SOCKS proxies; use an http:// PROXY_URL.")
+                    else:
+                        import tempfile
+                        ext_dir = tempfile.mkdtemp(prefix='chrome_proxy_auth_')
+                        with open(os.path.join(ext_dir, 'manifest.json'), 'w', encoding='utf-8') as f:
+                            json.dump({
+                                "version": "1.0.0",
+                                "manifest_version": 3,
+                                "name": "Proxy Auth",
+                                "permissions": ["proxy", "webRequest", "webRequestAuthProvider"],
+                                "host_permissions": ["<all_urls>"],
+                                "background": {"service_worker": "background.js"}
+                            }, f)
+                        with open(os.path.join(ext_dir, 'background.js'), 'w', encoding='utf-8') as f:
+                            f.write(
+                                "chrome.webRequest.onAuthRequired.addListener("
+                                "() => ({ authCredentials: { "
+                                f"username: {json.dumps(parsed.username)}, "
+                                f"password: {json.dumps(parsed.password)} "
+                                "} }), { urls: ['<all_urls>'] }, ['blocking']);"
+                            )
+                        opts.add_argument(f'--load-extension={ext_dir}')
+                logger.info(f"Using proxy server: {proxy_host}")
+
             import shutil
             from selenium.webdriver.chrome.service import Service
 
