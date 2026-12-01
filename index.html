@@ -873,28 +873,21 @@
             }
         }
 
-        .help-btn {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1px solid var(--gray-200);
-            background: var(--gray-50);
-            color: var(--gray-600);
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-        .help-btn:hover {
-            background: var(--primary-light);
+        .not-working-link {
+            display: none;
+            margin-top: 6px;
+            background: none;
+            border: none;
+            padding: 0;
             color: var(--primary);
-            border-color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+            width: fit-content;
+        }
+        .not-working-link:hover {
+            color: var(--primary-hover);
         }
         .help-modal-backdrop {
             display: none;
@@ -946,7 +939,6 @@
 </head>
 <body>
     <div class="container">
-        <button type="button" id="helpBtn" class="help-btn" title="Why isn't it working?" aria-label="Why isn't it working?">?</button>
         <div class="header">
             <h1>🚂 IRCTC Green Seat Finder</h1>
             <p>Smart Split-Journey Planner & Real-Time Vacancy Monitor</p>
@@ -991,6 +983,7 @@
                     <div class="train-badge" id="trainBadge">
                         <span>🚆</span> <span id="trainNameText">Loading train details...</span>
                     </div>
+                    <button type="button" id="helpBtn" class="not-working-link">Not working?</button>
                 </div>
 
                 <div class="form-group">
@@ -1090,6 +1083,18 @@
         </div>
     </div>
 
+    <div id="helpModal" class="help-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+        <div class="help-modal">
+            <h3 id="helpModalTitle">Why isn't the live search working?</h3>
+            <p>
+                The backend for this app is hosted locally on my personal PC, which means it isn't always online 24/7.
+                <br><br>
+                If you'd like to try the live website, please connect with me and I'll turn the backend on for you!
+            </p>
+            <button type="button" id="helpCloseBtn" class="help-modal-close">Got it</button>
+        </div>
+    </div>
+
     <script>
         let currentResults = null;
         let routeStations = [];
@@ -1101,7 +1106,18 @@
         let remainingSeconds = 30;
 
         async function apiFetch(endpoint, options = {}) {
-            return fetch(endpoint, options);
+            try {
+                const res = await fetch(endpoint, options);
+                if (res.status === 502 || res.status === 503 || res.status === 504) {
+                    setHelpBtnVisible(true);
+                } else if (res.ok) {
+                    setHelpBtnVisible(false);
+                }
+                return res;
+            } catch (err) {
+                setHelpBtnVisible(true);
+                throw err;
+            }
         }
 
         // DOM elements
@@ -1348,16 +1364,19 @@
                 const data = await res.json().catch(() => ({}));
                 
                 if (res.ok && data.success && data.stations && data.stations.length > 0) {
+                    setHelpBtnVisible(false);
                     trainInfoClientCache.set(cacheKey, data);
                     applyTrainData(data);
                 } else {
                     const msg = data.message || 'Train route not found';
                     trainNameText.textContent = msg;
                     updateClassPreferences([]);
+                    setHelpBtnVisible(true);
                 }
             } catch (err) {
                 trainNameText.textContent = err.message || 'Route details not found';
                 updateClassPreferences([]);
+                setHelpBtnVisible(true);
             }
         }
 
@@ -1867,8 +1886,16 @@
         const helpBtn = document.getElementById('helpBtn');
         const helpModal = document.getElementById('helpModal');
         const helpCloseBtn = document.getElementById('helpCloseBtn');
+
+        function setHelpBtnVisible(visible) {
+            if (helpBtn) helpBtn.style.display = visible ? 'inline-block' : 'none';
+        }
+
         if (helpBtn && helpModal && helpCloseBtn) {
-            helpBtn.addEventListener('click', () => helpModal.classList.add('open'));
+            helpBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                helpModal.classList.add('open');
+            });
             helpCloseBtn.addEventListener('click', () => helpModal.classList.remove('open'));
             helpModal.addEventListener('click', (e) => {
                 if (e.target === helpModal) helpModal.classList.remove('open');
@@ -1878,17 +1905,5 @@
             });
         }
     </script>
-
-    <div id="helpModal" class="help-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-        <div class="help-modal">
-            <h3 id="helpModalTitle">Why isn't the live search working?</h3>
-            <p>
-                The backend for this app is hosted locally on my personal PC (so it uses a residential Indian IP that IRCTC allows), which means it isn't always online 24/7.
-                <br><br>
-                If you'd like to try the live website, please connect with me and I'll turn the backend on for you!
-            </p>
-            <button type="button" id="helpCloseBtn" class="help-modal-close">Got it</button>
-        </div>
-    </div>
 </body>
 </html>
