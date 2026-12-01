@@ -7,30 +7,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #f8fafc;
-            --primary-hover: #e2e8f0;
-            --primary-fg: #0f172a;
-            --accent: #60a5fa;
-            --accent-light: rgba(30, 58, 138, 0.35);
+            --primary: #fafafa;
+            --primary-hover: #e5e5e5;
+            --primary-fg: #0a0a0a;
+            --accent: #a3a3a3;
+            --accent-light: rgba(255, 255, 255, 0.08);
             --success: #34d399;
-            --success-bg: rgba(6, 78, 59, 0.32);
+            --success-bg: rgba(6, 78, 59, 0.28);
             --success-border: #065f46;
             --warning: #fbbf24;
-            --warning-bg: rgba(120, 53, 15, 0.32);
+            --warning-bg: rgba(120, 53, 15, 0.28);
             --warning-border: #92400e;
             --danger: #f87171;
-            --danger-bg: rgba(127, 29, 29, 0.35);
+            --danger-bg: rgba(127, 29, 29, 0.32);
             --danger-border: #991b1b;
-            --gray-50: #1e293b;
-            --gray-100: #263348;
-            --gray-200: #334155;
-            --gray-300: #475569;
-            --gray-500: #94a3b8;
-            --gray-600: #cbd5e1;
-            --gray-800: #e2e8f0;
-            --gray-900: #f8fafc;
+            --gray-50: #141414;
+            --gray-100: #1c1c1c;
+            --gray-200: #262626;
+            --gray-300: #3a3a3a;
+            --gray-500: #737373;
+            --gray-600: #a3a3a3;
+            --gray-800: #e5e5e5;
+            --gray-900: #fafafa;
             --gold: #fbbf24;
-            --gold-bg: rgba(120, 53, 15, 0.32);
+            --gold-bg: rgba(120, 53, 15, 0.28);
             --gold-border: #92400e;
             --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
@@ -43,7 +43,7 @@
         }
 
         body {
-            background: #090d16;
+            background: #000000;
             color-scheme: dark;
             min-height: 100vh;
             display: flex;
@@ -55,10 +55,10 @@
         }
 
         .container {
-            background: #0f172a;
+            background: #0a0a0a;
             border: 1px solid var(--gray-200);
             border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 16px 40px -8px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 16px 40px -8px rgba(0, 0, 0, 0.75);
             max-width: 880px;
             width: 100%;
             padding: 28px 32px;
@@ -212,10 +212,10 @@
             left: 2px;
             width: 16px;
             height: 16px;
-            background: #0f172a;
+            background: #0a0a0a;
             border-radius: 50%;
             transition: transform 0.15s ease;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
         }
 
         .toggle-switch.active .toggle-knob {
@@ -248,7 +248,7 @@
             border-radius: 8px;
             font-size: 0.92rem;
             color: var(--gray-900);
-            background-color: #0b1120;
+            background-color: #050505;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
@@ -258,8 +258,8 @@
 
         input:focus, select:focus {
             outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+            border-color: #737373;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
         }
 
         select:disabled {
@@ -494,7 +494,7 @@
         }
 
         .split-card {
-            background: #131c2e;
+            background: #0f0f0f;
             border: 1px solid var(--gray-200);
             border-radius: 10px;
             padding: 16px 18px;
@@ -600,7 +600,7 @@
             height: 14px;
             border-radius: 50%;
             background: var(--primary);
-            border: 3px solid #0f172a;
+            border: 3px solid #0a0a0a;
             box-shadow: 0 0 0 1.5px var(--primary);
         }
 
@@ -665,7 +665,7 @@
 
         /* Single seats list */
         .seat-card {
-            background: #131c2e;
+            background: #0f0f0f;
             border: 1px solid var(--gray-200);
             border-radius: 8px;
             padding: 12px 14px;
@@ -721,7 +721,7 @@
             font-size: 0.78rem;
             font-weight: 600;
             border: 1px solid var(--gray-200);
-            background: #0f172a;
+            background: #0a0a0a;
             color: var(--gray-600);
             cursor: pointer;
             transition: all 0.15s ease;
@@ -767,7 +767,7 @@
         .coach-section-count {
             font-size: 0.76rem;
             font-weight: 600;
-            background: #0f172a;
+            background: #0a0a0a;
             border: 1px solid var(--gray-200);
             color: var(--gray-600);
             padding: 2px 8px;
@@ -1825,7 +1825,7 @@
                 const header = document.createElement('div');
                 header.className = 'coach-section-header';
                 const classNameBadge = coachSeats[0] && (coachSeats[0].class_name || coachSeats[0].class_type) ?
-                    `<span class="badge" style="margin-left: 8px; background: #0f172a; border: 1px solid #334155; color: #cbd5e1;">${coachSeats[0].class_name || coachSeats[0].class_type}</span>` : '';
+                    `<span class="badge" style="margin-left: 8px; background: #0a0a0a; border: 1px solid #262626; color: #d4d4d4;">${coachSeats[0].class_name || coachSeats[0].class_type}</span>` : '';
                 header.innerHTML = `
                     <div class="coach-section-title">
                         Coach <strong style="margin-left: 5px; font-size: 0.98rem; font-family: var(--mono);">${coach}</strong>
@@ -1845,14 +1845,14 @@
                         <div style="display: flex; align-items: center; gap: 14px;">
                             <div class="coach-badge">${seat.coach}</div>
                             <div>
-                                <h4 style="font-size: 0.96rem; color: #f8fafc; font-weight: 600;">Berth ${seat.berth} &bull; ${seat.berth_type}</h4>
+                                <h4 style="font-size: 0.96rem; color: #fafafa; font-weight: 600;">Berth ${seat.berth} &bull; ${seat.berth_type}</h4>
                                 <div style="display: flex; gap: 6px; margin-top: 4px; font-size: 0.8rem;">
-                                    <span class="badge" style="background: #1e293b; color: #cbd5e1; border: 1px solid #334155;">${seat.class_name || seat.class_type}</span>
+                                    <span class="badge" style="background: #171717; color: #d4d4d4; border: 1px solid #262626;">${seat.class_name || seat.class_type}</span>
                                     <span class="badge ${seat.is_direct ? 'badge-100' : 'badge-partial'}">
                                         ${seat.is_direct ? 'Direct Full Journey' : seat.coverage_label}
                                     </span>
                                 </div>
-                                <div style="font-size: 0.82rem; font-weight: 500; color: #94a3b8; margin-top: 5px;">
+                                <div style="font-size: 0.82rem; font-weight: 500; color: #a3a3a3; margin-top: 5px;">
                                     Vacant: ${seat.vacant_from_name} (${seat.vacant_from}) &rarr; ${seat.vacant_to_name} (${seat.vacant_to})
                                 </div>
                             </div>
