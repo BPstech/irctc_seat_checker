@@ -149,8 +149,10 @@ class IRCTCService:
 
             self.driver.get('https://www.irctc.co.in/online-charts/')
             time.sleep(2)
+            self.last_driver_error = None
             logger.info("Chrome driver initialized and navigated to IRCTC online charts.")
         except Exception as e:
+            self.last_driver_error = str(e)
             logger.error(f"Failed to initialize Chrome driver: {e}")
             if self.driver:
                 try:
@@ -170,9 +172,13 @@ class IRCTCService:
                     logger.warning("Driver not on online-charts page, navigating back...")
                     self.driver.get('https://www.irctc.co.in/online-charts/')
                     time.sleep(2)
-        except Exception:
-            logger.warning("Driver health check failed, re-initializing...")
+        except Exception as e:
+            self.last_driver_error = str(e)
+            logger.warning(f"Driver health check failed ({e}), re-initializing...")
             self._init_driver()
+
+        if not self.driver:
+            raise RuntimeError(f"Chrome driver unavailable: {self.last_driver_error or 'initialization failed'}")
 
     def get_train_schedule(self, train_no):
         """Fetch train schedule containing list of stations with memory caching"""
