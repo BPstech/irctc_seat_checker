@@ -91,11 +91,31 @@ def extract_tunnel_url(log_file, timeout_secs=25):
         time.sleep(0.5)
     return None
 
+def _cleanup_stale_processes():
+    """Stop any stale port-5000 listener or cloudflared so Windows doesn't route to an old process."""
+    if sys.platform != 'win32':
+        return
+    try:
+        out = subprocess.check_output(['netstat', '-ano'], text=True, stderr=subprocess.DEVNULL)
+        pids = set()
+        for line in out.splitlines():
+            if ':5000 ' in line and 'LISTENING' in line:
+                parts = line.split()
+                if parts and parts[-1].isdigit() and int(parts[-1]) != os.getpid():
+                    pids.add(parts[-1])
+        for pid in pids:
+            subprocess.run(['taskkill', '/F', '/PID', pid], capture_output=True)
+        subprocess.run(['taskkill', '/F', '/IM', 'cloudflared.exe'], capture_output=True)
+    except Exception:
+        pass
+
 def main():
     print("=" * 66)
     print("       [IRCTC] Green Seat Finder -- PC Backend for Vercel")
     print("=" * 66)
     print()
+
+    _cleanup_stale_processes()
 
     # 1. Ensure cloudflared is downloaded
     if not download_cloudflared():

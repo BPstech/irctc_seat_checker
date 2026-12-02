@@ -148,7 +148,7 @@ class IRCTCService:
                 self.driver = webdriver.Chrome(options=opts)
 
             self.driver.get('https://www.irctc.co.in/online-charts/')
-            time.sleep(2)
+            self._wait_for_session()
             self.last_driver_error = None
             logger.info("Chrome driver initialized and navigated to IRCTC online charts.")
         except Exception as e:
@@ -161,6 +161,16 @@ class IRCTCService:
                     pass
             self.driver = None
 
+    def _wait_for_session(self, timeout=8):
+        """Wait for IRCTC/Akamai session cookies (_abck, bm_sz) before making chart API calls."""
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            names = {c.get('name') for c in self.driver.get_cookies()}
+            if '_abck' in names and 'bm_sz' in names:
+                time.sleep(1.5)
+                return
+            time.sleep(0.5)
+
     def ensure_driver(self):
         try:
             if not self.driver:
@@ -171,7 +181,7 @@ class IRCTCService:
                 if 'online-charts' not in getattr(self.driver, 'current_url', ''):
                     logger.warning("Driver not on online-charts page, navigating back...")
                     self.driver.get('https://www.irctc.co.in/online-charts/')
-                    time.sleep(2)
+                    self._wait_for_session()
         except Exception as e:
             self.last_driver_error = str(e)
             logger.warning(f"Driver health check failed ({e}), re-initializing...")
@@ -238,7 +248,7 @@ class IRCTCService:
                 if not res.get('success') and 'Failed to fetch' in str(res.get('error', '')):
                     logger.warning("Fetch failed in driver, refreshing online-charts session and retrying...")
                     self.driver.get('https://www.irctc.co.in/online-charts/')
-                    time.sleep(2)
+                    self._wait_for_session()
                     res = self.driver.execute_async_script(js, t_key)
 
                 if res.get('success'):
