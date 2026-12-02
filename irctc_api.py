@@ -147,6 +147,7 @@ class IRCTCService:
             else:
                 self.driver = webdriver.Chrome(options=opts)
 
+            self.driver.set_script_timeout(60)
             self.driver.get('https://www.irctc.co.in/online-charts/')
             self._wait_for_session()
             self.last_driver_error = None
@@ -276,15 +277,19 @@ class IRCTCService:
             js = """
             const callback = arguments[arguments.length - 1];
             const payload = arguments[0];
+            const ac = new AbortController();
+            const timer = setTimeout(() => ac.abort('Request timed out after 15s'), 15000);
             fetch('/online-charts/api/trainComposition', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(payload),
+                signal: ac.signal
             })
             .then(async r => {
+                clearTimeout(timer);
                 const text = await r.text();
                 try {
                     const data = JSON.parse(text);
@@ -397,38 +402,44 @@ class IRCTCService:
             js = """
             const callback = arguments[arguments.length - 1];
             const p = arguments[0];
-            const promises = p.classes.map(cls =>
-                fetch('/online-charts/api/vacantBerth', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        trainNo: p.trainNo,
-                        boardingStation: p.boardingStation,
-                        remoteStation: p.remoteStation,
-                        trainSourceStation: p.sourceStation,
-                        jDate: p.jDate,
-                        cls: cls,
-                        chartType: 1
-                    })
-                })
-                .then(async r => {
-                    const text = await r.text();
+            (async () => {
+                const results = [];
+                for (const cls of p.classes) {
+                    const ac = new AbortController();
+                    const timer = setTimeout(() => ac.abort(), 12000);
                     try {
-                        const data = JSON.parse(text);
-                        return { cls: cls, vbd: data.vbd || [] };
+                        const r = await fetch('/online-charts/api/vacantBerth', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                trainNo: p.trainNo,
+                                boardingStation: p.boardingStation,
+                                remoteStation: p.remoteStation,
+                                trainSourceStation: p.sourceStation,
+                                jDate: p.jDate,
+                                cls: cls,
+                                chartType: 1
+                            }),
+                            signal: ac.signal
+                        });
+                        clearTimeout(timer);
+                        const text = await r.text();
+                        try {
+                            const data = JSON.parse(text);
+                            results.push({ cls: cls, vbd: data.vbd || [] });
+                        } catch {
+                            results.push({ cls: cls, vbd: [] });
+                        }
                     } catch {
-                        return { cls: cls, vbd: [] };
+                        clearTimeout(timer);
+                        results.push({ cls: cls, vbd: [] });
                     }
-                })
-                .catch(() => ({ cls: cls, vbd: [] }))
-            );
-
-            Promise.all(promises)
-                .then(results => callback({ success: true, results: results }))
-                .catch(err => callback({ success: false, error: err.toString() }));
+                }
+                callback({ success: true, results: results });
+            })();
             """
             try:
                 res = self.driver.execute_async_script(js, {
@@ -455,15 +466,19 @@ class IRCTCService:
             js = """
             const callback = arguments[arguments.length - 1];
             const payload = arguments[0];
+            const ac = new AbortController();
+            const timer = setTimeout(() => ac.abort('Request timed out after 15s'), 15000);
             fetch('/online-charts/api/vacantBerth', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(payload),
+                signal: ac.signal
             })
             .then(async r => {
+                clearTimeout(timer);
                 const text = await r.text();
                 try {
                     const data = JSON.parse(text);
