@@ -7,31 +7,33 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #fafafa;
-            --primary-hover: #e5e5e5;
-            --primary-fg: #0a0a0a;
-            --accent: #a3a3a3;
-            --accent-light: rgba(255, 255, 255, 0.08);
-            --success: #34d399;
-            --success-bg: rgba(6, 78, 59, 0.28);
-            --success-border: #065f46;
-            --warning: #fbbf24;
-            --warning-bg: rgba(120, 53, 15, 0.28);
-            --warning-border: #92400e;
-            --danger: #f87171;
-            --danger-bg: rgba(127, 29, 29, 0.32);
-            --danger-border: #991b1b;
-            --gray-50: #141414;
-            --gray-100: #1c1c1c;
-            --gray-200: #262626;
-            --gray-300: #3a3a3a;
-            --gray-500: #737373;
-            --gray-600: #a3a3a3;
-            --gray-800: #e5e5e5;
-            --gray-900: #fafafa;
-            --gold: #fbbf24;
-            --gold-bg: rgba(120, 53, 15, 0.28);
-            --gold-border: #92400e;
+            --primary: #213d77;
+            --primary-hover: #182e5c;
+            --primary-fg: #ffffff;
+            --saffron: #fb792b;
+            --saffron-hover: #e5681d;
+            --accent: #213d77;
+            --accent-light: #eef3fb;
+            --success: #157347;
+            --success-bg: #eaf6ee;
+            --success-border: #a3cfbb;
+            --warning: #b45309;
+            --warning-bg: #fff8e6;
+            --warning-border: #fde09a;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --gray-50: #f6f8fb;
+            --gray-100: #edf1f7;
+            --gray-200: #dce3ee;
+            --gray-300: #c5d0e0;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --gray-900: #162440;
+            --gold: #9a3412;
+            --gold-bg: #fff7ed;
+            --gold-border: #fed7aa;
             --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
         }
 
@@ -43,37 +45,42 @@
         }
 
         body {
-            background: #000000;
-            color-scheme: dark;
+            background: #eef2f7;
+            color-scheme: light;
             min-height: 100vh;
             display: flex;
             align-items: flex-start;
             justify-content: center;
-            padding: 32px 16px;
+            padding: 28px 16px;
             color: var(--gray-800);
             -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            background: #0a0a0a;
-            border: 1px solid var(--gray-200);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 16px 40px -8px rgba(0, 0, 0, 0.75);
+            background: #ffffff;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(33, 61, 119, 0.06), 0 12px 28px -8px rgba(33, 61, 119, 0.1);
             max-width: 880px;
             width: 100%;
-            padding: 28px 32px;
+            overflow: hidden;
             position: relative;
         }
 
         .header {
+            background: var(--primary);
+            color: #ffffff;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
             gap: 16px;
-            padding-bottom: 20px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--gray-200);
+            padding: 18px 28px;
+            border-bottom: 3px solid var(--saffron);
             text-align: left;
+        }
+
+        .main-body {
+            padding: 24px 28px 28px;
         }
 
         .header-brand {
@@ -85,9 +92,10 @@
         .brand-icon {
             width: 40px;
             height: 40px;
-            border-radius: 8px;
-            background: var(--primary);
-            color: var(--primary-fg);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -95,39 +103,39 @@
         }
 
         .header h1 {
-            color: var(--gray-900);
-            font-size: 1.35rem;
+            color: #ffffff;
+            font-size: 1.28rem;
             font-weight: 700;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.01em;
             line-height: 1.25;
         }
 
         .header p {
-            color: var(--gray-500);
-            font-size: 0.875rem;
-            margin-top: 3px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.82rem;
+            margin-top: 2px;
         }
 
         .pill-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: var(--gray-50);
-            color: var(--gray-600);
-            border: 1px solid var(--gray-200);
-            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.74rem;
             padding: 5px 10px;
-            border-radius: 6px;
+            border-radius: 4px;
             font-weight: 600;
             white-space: nowrap;
             flex-shrink: 0;
         }
 
         .pill-badge-dot {
-            width: 6px;
-            height: 6px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: var(--success);
+            background: #4ade80;
         }
 
         /* Live Monitor Header Bar */
@@ -212,10 +220,10 @@
             left: 2px;
             width: 16px;
             height: 16px;
-            background: #0a0a0a;
+            background: #ffffff;
             border-radius: 50%;
             transition: transform 0.15s ease;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
         }
 
         .toggle-switch.active .toggle-knob {
@@ -244,22 +252,22 @@
         input, select {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid var(--gray-200);
-            border-radius: 8px;
+            border: 1px solid var(--gray-300);
+            border-radius: 5px;
             font-size: 0.92rem;
             color: var(--gray-900);
-            background-color: #050505;
+            background-color: #ffffff;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         input:hover, select:hover {
-            border-color: var(--gray-300);
+            border-color: #94a3b8;
         }
 
         input:focus, select:focus {
             outline: none;
-            border-color: #737373;
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(33, 61, 119, 0.12);
         }
 
         select:disabled {
@@ -314,12 +322,13 @@
         .btn {
             width: 100%;
             padding: 12px 16px;
-            background: var(--primary);
-            color: var(--primary-fg);
-            border: 1px solid var(--primary);
-            border-radius: 8px;
+            background: var(--saffron);
+            color: #ffffff;
+            border: 1px solid var(--saffron);
+            border-radius: 5px;
             font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 700;
+            letter-spacing: 0.01em;
             cursor: pointer;
             transition: background-color 0.15s ease, box-shadow 0.15s ease;
             display: flex;
@@ -330,8 +339,9 @@
         }
 
         .btn:hover {
-            background: var(--primary-hover);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            background: var(--saffron-hover);
+            border-color: var(--saffron-hover);
+            box-shadow: 0 4px 12px rgba(251, 121, 43, 0.28);
         }
 
         .btn:disabled {
@@ -494,9 +504,9 @@
         }
 
         .split-card {
-            background: #0f0f0f;
+            background: #ffffff;
             border: 1px solid var(--gray-200);
-            border-radius: 10px;
+            border-radius: 6px;
             padding: 16px 18px;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
             position: relative;
@@ -504,13 +514,13 @@
 
         .split-card:hover {
             border-color: var(--gray-300);
-            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 4px 12px -2px rgba(33, 61, 119, 0.08);
         }
 
         .split-card.same-coach {
             border-color: var(--success-border);
             border-left: 4px solid var(--success);
-            background: rgba(6, 78, 59, 0.14);
+            background: #fbfefc;
         }
 
         .split-header {
@@ -600,7 +610,7 @@
             height: 14px;
             border-radius: 50%;
             background: var(--primary);
-            border: 3px solid #0a0a0a;
+            border: 3px solid #ffffff;
             box-shadow: 0 0 0 1.5px var(--primary);
         }
 
@@ -665,9 +675,9 @@
 
         /* Single seats list */
         .seat-card {
-            background: #0f0f0f;
+            background: #ffffff;
             border: 1px solid var(--gray-200);
-            border-radius: 8px;
+            border-radius: 6px;
             padding: 12px 14px;
             display: flex;
             align-items: center;
@@ -677,7 +687,7 @@
 
         .seat-card.direct {
             border-left: 4px solid var(--success);
-            background: rgba(6, 78, 59, 0.14);
+            background: #fbfefc;
         }
 
         .coach-badge {
@@ -717,11 +727,11 @@
 
         .coach-chip {
             padding: 5px 10px;
-            border-radius: 6px;
+            border-radius: 4px;
             font-size: 0.78rem;
             font-weight: 600;
-            border: 1px solid var(--gray-200);
-            background: #0a0a0a;
+            border: 1px solid var(--gray-300);
+            background: #ffffff;
             color: var(--gray-600);
             cursor: pointer;
             transition: all 0.15s ease;
@@ -767,7 +777,7 @@
         .coach-section-count {
             font-size: 0.76rem;
             font-weight: 600;
-            background: #0a0a0a;
+            background: #ffffff;
             border: 1px solid var(--gray-200);
             color: var(--gray-600);
             padding: 2px 8px;
@@ -782,13 +792,19 @@
             }
 
             .container {
-                padding: 20px 16px;
-                border-radius: 10px;
+                padding: 0;
+                border-radius: 8px;
             }
 
             .header {
                 flex-direction: column;
+                align-items: flex-start;
+                padding: 16px;
                 gap: 10px;
+            }
+
+            .main-body {
+                padding: 18px 16px 20px;
             }
 
             .header h1 {
@@ -926,7 +942,11 @@
             }
 
             .container {
-                padding: 16px 12px;
+                padding: 0;
+            }
+
+            .main-body {
+                padding: 14px 12px 16px;
             }
 
             .header h1 {
@@ -1007,6 +1027,120 @@
         .help-modal-close:hover {
             background: #1e293b;
         }
+
+        /* Site-wide smooth animations & micro-interactions */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .container {
+            animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .brand-icon {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+        }
+
+        .header-brand:hover .brand-icon {
+            transform: scale(1.06) rotate(-3deg);
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .btn {
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+
+        .btn:hover:not(:disabled)::after {
+            left: 145%;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .chip, .coach-chip, .tab-btn {
+            transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .chip:active, .coach-chip:active, .tab-btn:active {
+            transform: scale(0.96);
+        }
+
+        .train-badge, .status-box, .results-section, .coach-section {
+            animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .stat-card {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+            animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px -4px rgba(33, 61, 119, 0.12);
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.03s; }
+        .stat-card:nth-child(2) { animation-delay: 0.08s; }
+        .stat-card:nth-child(3) { animation-delay: 0.13s; }
+        .stat-card:nth-child(4) { animation-delay: 0.18s; }
+
+        .split-card, .seat-card {
+            animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.2s ease;
+        }
+
+        .split-card:hover, .seat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .split-card:nth-child(1), .seat-card:nth-child(1) { animation-delay: 0.04s; }
+        .split-card:nth-child(2), .seat-card:nth-child(2) { animation-delay: 0.09s; }
+        .split-card:nth-child(3), .seat-card:nth-child(3) { animation-delay: 0.14s; }
+        .split-card:nth-child(4), .seat-card:nth-child(4) { animation-delay: 0.19s; }
+        .split-card:nth-child(5), .seat-card:nth-child(5) { animation-delay: 0.24s; }
+
+        .pax-seat-chip {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .pax-seat-chip:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(33, 61, 119, 0.1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1035,6 +1169,7 @@
             </div>
         </div>
 
+        <div class="main-body">
         <!-- Live Real-Time Monitoring Bar -->
         <div class="live-bar">
             <div class="live-status">
@@ -1141,8 +1276,8 @@
 
         <div class="loading" id="loading">
             <div class="spinner"></div>
-            <p style="font-weight: 600; color: #f8fafc; font-size: 0.95rem;">Calculating Optimal Seat Combinations...</p>
-            <p style="font-size: 0.82rem; color: #94a3b8; margin-top: 4px;">Analyzing same-coach transfers and destination coverage</p>
+            <p style="font-weight: 600; color: #162440; font-size: 0.95rem;">Calculating Optimal Seat Combinations...</p>
+            <p style="font-size: 0.82rem; color: #64748b; margin-top: 4px;">Analyzing same-coach transfers and destination coverage</p>
         </div>
 
         <div class="alert-toast" id="statusBox" style="display: none; margin-top: 20px;"></div>
@@ -1178,6 +1313,7 @@
 
             <!-- Tab Content: All Individual Seats -->
             <div id="tabContentAllSeats" style="display: none; max-height: 520px; overflow-y: auto;"></div>
+        </div>
         </div>
     </div>
 
@@ -1666,7 +1802,7 @@
                 let startBanner = '';
                 if (opt.start_offset_stops > 0) {
                     startBanner = `
-                        <div style="background: rgba(30, 58, 138, 0.25); border: 1px solid #1e40af; border-radius: 6px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #93c5fd; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                        <div style="background: #eef3fb; border: 1px solid #c5d5ed; border-radius: 5px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #213d77; font-weight: 500; display: flex; align-items: center; gap: 8px;">
                             <span>Board at your station, wait/unreserved for <strong>${opt.start_offset_stops} stop(s)</strong> &rarr; Take confirmed seat(s) at <strong>${opt.start_station_name} (${opt.start_station})</strong> for the next <strong>${opt.hops_covered} stops (${opt.coverage_pct}% of trip)</strong>.</span>
                         </div>
                     `;
@@ -1676,7 +1812,7 @@
                 let endBanner = '';
                 if (opt.end_offset_stops > 0) {
                     endBanner = `
-                        <div style="background: rgba(120, 53, 15, 0.25); border: 1px solid #92400e; border-radius: 6px; padding: 9px 12px; margin-top: 12px; font-size: 0.84rem; color: #fcd34d; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                        <div style="background: #fff8e6; border: 1px solid #fde09a; border-radius: 5px; padding: 9px 12px; margin-top: 12px; font-size: 0.84rem; color: #92400e; font-weight: 500; display: flex; align-items: center; gap: 8px;">
                             <span>Seat stretch ends at <strong>${opt.end_station_name} (${opt.end_station})</strong> &bull; <strong>${opt.end_offset_stops} stop(s) remaining</strong> to your final destination.</span>
                         </div>
                     `;
@@ -1690,7 +1826,7 @@
                             <span>Passenger ${pIdx + 1}:</span>
                             <span class="coach">${s.coach}</span>
                             <span>Berth ${s.berth} (${s.berth_type})</span>
-                            <span style="color: #94a3b8; font-size: 0.74rem;">[${s.class_type}]</span>
+                            <span style="color: #64748b; font-size: 0.74rem;">[${s.class_type}]</span>
                         </div>
                     `).join('');
 
@@ -1699,7 +1835,7 @@
                             <div class="timeline-node"></div>
                             <div class="step-header">
                                 <span>Leg ${leg.leg_num}: ${leg.from_name} (${leg.from_code}) &rarr; ${leg.to_name} (${leg.to_code})</span>
-                                ${isSwitch ? (opt.same_coach_overall ? '<span class="switch-banner">Seat change inside same coach (No coach transfer)</span>' : '<span class="switch-banner" style="background:rgba(154, 52, 18, 0.28); border-color:#9a3412; color:#fdba74;">Change to Coach ' + leg.coach + '</span>') : ''}
+                                ${isSwitch ? (opt.same_coach_overall ? '<span class="switch-banner">Seat change inside same coach (No coach transfer)</span>' : '<span class="switch-banner" style="background:#fff7ed; border-color:#fed7aa; color:#9a3412;">Change to Coach ' + leg.coach + '</span>') : ''}
                             </div>
                             <div class="step-pax-seats">${paxSeatsHtml}</div>
                         </div>
@@ -1825,7 +1961,7 @@
                 const header = document.createElement('div');
                 header.className = 'coach-section-header';
                 const classNameBadge = coachSeats[0] && (coachSeats[0].class_name || coachSeats[0].class_type) ?
-                    `<span class="badge" style="margin-left: 8px; background: #0a0a0a; border: 1px solid #262626; color: #d4d4d4;">${coachSeats[0].class_name || coachSeats[0].class_type}</span>` : '';
+                    `<span class="badge" style="margin-left: 8px; background: #ffffff; border: 1px solid #dce3ee; color: #475569;">${coachSeats[0].class_name || coachSeats[0].class_type}</span>` : '';
                 header.innerHTML = `
                     <div class="coach-section-title">
                         Coach <strong style="margin-left: 5px; font-size: 0.98rem; font-family: var(--mono);">${coach}</strong>
@@ -1845,14 +1981,14 @@
                         <div style="display: flex; align-items: center; gap: 14px;">
                             <div class="coach-badge">${seat.coach}</div>
                             <div>
-                                <h4 style="font-size: 0.96rem; color: #fafafa; font-weight: 600;">Berth ${seat.berth} &bull; ${seat.berth_type}</h4>
+                                <h4 style="font-size: 0.96rem; color: #162440; font-weight: 600;">Berth ${seat.berth} &bull; ${seat.berth_type}</h4>
                                 <div style="display: flex; gap: 6px; margin-top: 4px; font-size: 0.8rem;">
-                                    <span class="badge" style="background: #171717; color: #d4d4d4; border: 1px solid #262626;">${seat.class_name || seat.class_type}</span>
+                                    <span class="badge" style="background: #f6f8fb; color: #475569; border: 1px solid #dce3ee;">${seat.class_name || seat.class_type}</span>
                                     <span class="badge ${seat.is_direct ? 'badge-100' : 'badge-partial'}">
                                         ${seat.is_direct ? 'Direct Full Journey' : seat.coverage_label}
                                     </span>
                                 </div>
-                                <div style="font-size: 0.82rem; font-weight: 500; color: #a3a3a3; margin-top: 5px;">
+                                <div style="font-size: 0.82rem; font-weight: 500; color: #475569; margin-top: 5px;">
                                     Vacant: ${seat.vacant_from_name} (${seat.vacant_from}) &rarr; ${seat.vacant_to_name} (${seat.vacant_to})
                                 </div>
                             </div>
